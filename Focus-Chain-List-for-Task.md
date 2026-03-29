@@ -1,0 +1,74 @@
+# Focus Chain List for Task 1759399988900
+
+<!-- Edit this markdown file to update your focus chain list -->
+<!-- Use the format: - [ ] for incomplete items and - [x] for completed items -->
+
+- [x] Read `README.md`
+- [ ] Understand new project goals and requirements
+- [ ] Create a comprehensive todo list for the new task
+- [ ] Execute the project based on updated instructions
+- [x] Deploy Supabase Edge Functions (successfully deployed)
+- [x] Install Supabase CLI (successfully installed)
+- [x] Authenticate Supabase CLI (successfully authenticated)
+- [x] Obtain correct Supabase project credentials from user
+- [x] Update `.env` with new Supabase credentials
+- [x] Manually test user flow: Home -> Auth -> Dashboard (pending user action)
+- [x] Address "blank screen on dashboard" issue (new error: Edge Function non-2xx status on Add Sender)
+- [x] Examine `upsert-sender` Edge Function code
+- [x] Ask user to configure Edge Function environment variables (`SENDER_SECRET`, `SUPABASE_URL`, `SUPABASE_ANON_KEY`)
+- [x] Ask user for detailed error message from `upsert-sender` Edge Function (received: table 'public.senders' not found)
+- [x] Inspect Supabase migrations for `senders` table creation
+- [x] Run Supabase migrations (failed: uuid_generate_v4() does not exist)
+- [x] Read migration file for modification
+- [x] Modify migration file to explicitly set `search_path`
+- [x] Run Supabase migrations again (failed: uuid_generate_v4() does not exist)
+- [x] Ask user to manually enable `uuid-ossp` extension in Supabase SQL Editor
+- [x] Run Supabase migrations again (failed: uuid_generate_v4() does not exist)
+- [x] Read migration file content for manual execution
+- [x] Ask user to manually execute migration script in SQL Editor (in two steps)
+- [x] Verify `senders` table existence
+- [x] Retry adding sender (failed: Edge Function non-2xx status)
+- [x] Ask user for detailed error message from `upsert-sender` Edge Function (received: RLS violation)
+- [x] Read `src/components/AddSenderDialog.tsx` for `user_id` handling
+- [x] Modify `supabase/functions/upsert-sender/index.ts` to add debug logs and `createClient` (introduced TS error: createClient not found)
+- [x] Import `createClient` in `upsert-sender/index.ts` (introduced TS errors)
+- [x] Investigate TypeScript configuration for Deno Edge Functions (identified need for deno.json, then refinement)
+- [x] Refine `deno.json` for Edge Functions
+- [x] Redeploy `upsert-sender` Edge Function
+- [x] Retry adding sender and provide Supabase Function Logs (received: foreign key violation on profiles table)
+- [x] Ask user to verify/insert profile in `public.profiles` table (resolved)
+- [x] Examine `generate-email-template` Edge Function code
+- [x] Ask user to configure `LOVABLE_API_KEY` for Edge Functions (user asked to avoid)
+- [x] Clarify user's preference for AI template generation without `LOVABLE_API_KEY` (chosen: Gemini API)
+- [x] Obtain Google Gemini API Key from user
+- [x] Update `.env` with Gemini API key
+- [x] Modify `generate-email-template/index.ts` for Gemini API (introduced TS errors)
+- [x] Redeploy `generate-email-template` Edge Function (failed: GEMINI_API_KEY not configured)
+- [x] Ask user to configure `GEMINI_API_KEY` for Edge Functions (resolved)
+- [x] Modify `generate-email-template/index.ts` to use `gemini-1.0-pro` (failed: model not found)
+- [x] Redeploy `generate-email-template` Edge Function
+- [x] Modify `generate-email-template/index.ts` to use `gemini-pro`
+- [x] Redeploy `generate-email-template` Edge Function (still showing gemini-1.0-pro in logs)
+- [x] Force redeploy `generate-email-template` Edge Function (failed: --force unknown flag)
+- [x] Delete `generate-email-template` Edge Function
+- [x] Redeploy `generate-email-template` Edge Function (still showing gemini-pro in logs, but error message says gemini-1.0-pro)
+- [x] Ask user to find correct Gemini model name via `ListModels` (user provided `gemini-2.5-flash`)
+- [x] Modify `generate-email-template/index.ts` to use `gemini-2.5-flash`
+- [x] Redeploy `generate-email-template` Edge Function
+- [x] Retry generating AI template and provide Supabase Function Logs (resolved)
+- [x] Examine `send-campaign` Edge Function code
+- [x] Modify `supabase/functions/send-campaign/index.ts` to pass user's JWT
+- [ ] Redeploy `send-campaign` Edge Function
+- [ ] Retry starting campaign
+- [ ] Implement CSV ingestion enhancements
+- [ ] Implement guided flow & AI template integration
+- [ ] Implement rate-limited bulk sending & history
+- [ ] Implement security & personalization
+- [ ] Enhance UI/UX & responsiveness
+- [ ] Ensure backend scalability & resilience
+- [ ] Prepare for deployment
+- [ ] Write minimal tests
+- [x] Update `README.md` with project status and setup steps
+- [x] Ask user to manually test dashboard and report errors
+
+<!-- Save this file and the focus chain list will be updated in the task -->

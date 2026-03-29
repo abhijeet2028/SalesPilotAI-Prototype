@@ -1,0 +1,4 @@
+project_id = "twdztuhsgtmedpwugckj"
+
+[functions.generate-email-template]
+verify_jwt = true

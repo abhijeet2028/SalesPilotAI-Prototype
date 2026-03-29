@@ -1,0 +1,11 @@
+{
+  "compilerOptions": {
+    "lib": ["deno.ns", "deno.unstable"]
+  },
+  "imports": {
+    "https://deno.land/x/smtp@v0.7.0/": "https://deno.land/x/smtp@v0.7.0/",
+    "https://deno.land/x/djwt@v3.0.2/": "https://deno.land/x/djwt@v3.0.2/",
+    "@supabase/supabase-js": "https://esm.sh/@supabase/supabase-js@2",
+    "resend": "https://esm.sh/resend@3.2.0"
+  }
+}
