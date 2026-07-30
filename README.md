@@ -1,6 +1,6 @@
-# Smart Reach Pilot
+# SalesPilotAI
 
-Smart Reach Pilot is an AI-assisted outreach platform that orchestrates marketing and sales email campaigns end-to-end. It combines AI-generated messaging, deterministic scheduling, automated follow-up delivery, live analytics, and infrastructure docs for Postfix-based sending.
+SalesPilotAI is an AI-assisted outreach platform that orchestrates marketing and sales email campaigns end-to-end. It combines AI-generated messaging, deterministic scheduling, automated follow-up delivery, live analytics, and infrastructure docs for Postfix-based sending.
 
 ## Feature Highlights
 
