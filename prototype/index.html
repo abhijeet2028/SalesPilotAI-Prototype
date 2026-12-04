@@ -12,11 +12,9 @@
    PICTURE: the live send queue and capacity meter (10,000/day) — the product itself is the picture.
    COLOUR and TYPE: deck green #1F5C4A dominant, warm paper ground, amber accent for warnings; Fraunces headings, Inter UI.
    LAYOUT: left nav with the 6 steps, top demo bar with guided tour, content up to 1240px. */
-:root{color-scheme:light dark;
---bg:light-dark(#F7F5F0,#101614);--card:light-dark(#FFFFFF,#17201D);--ink:light-dark(#15181D,#ECEFEA);--body:light-dark(#4A4F57,#B9C0BB);--muted:light-dark(#6A6E75,#8E9792);
---line:light-dark(#E2DDD1,#2A3531);--g:light-dark(#1F5C4A,#5FB394);--g2:light-dark(#E4EEE9,#1C2C26);--gink:light-dark(#FFFFFF,#0D1512);
---amb:light-dark(#F4E7D0,#3A2E19);--ambt:light-dark(#73480C,#E8C487);--red:light-dark(#A3321F,#EF8E7C);--redbg:light-dark(#F8E3DE,#3A1F1A);--nav:light-dark(#1F5C4A,#0E1B17)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root,body.lt{color-scheme:light;--bg:#F7F5F0;--card:#FFFFFF;--ink:#15181D;--body:#4A4F57;--muted:#6A6E75;--line:#E2DDD1;--g:#1F5C4A;--g2:#E4EEE9;--gink:#FFFFFF;--amb:#F4E7D0;--ambt:#73480C;--red:#A3321F;--redbg:#F8E3DE;--nav:#1F5C4A}
+body.dk{color-scheme:dark;--bg:#101614;--card:#17201D;--ink:#ECEFEA;--body:#B9C0BB;--muted:#8E9792;--line:#2A3531;--g:#5FB394;--g2:#1C2C26;--gink:#0D1512;--amb:#3A2E19;--ambt:#E8C487;--red:#EF8E7C;--redbg:#3A1F1A;--nav:#0E1B17}
+body{min-height:100vh;transition:background-color .25s,color .25s}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,Arial,sans-serif;overflow-x:clip}
 h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:600;margin:0;line-height:1.1;text-wrap:balance}
@@ -106,7 +104,7 @@ textarea{min-height:120px;resize:vertical;line-height:1.5}
   <a class="nl" href="#send-queue" data-v="send-queue"><span class="n">5</span>Send queue</a>
   <a class="nl" href="#follow-ups" data-v="follow-ups"><span class="n">6</span>Follow-ups</a>
   <div class="sep"></div>
-  <a class="nl" href="#replies" data-v="replies"><span class="n">7</span>Smart replies<span class="bdg" id="bdg"></span></a>
+  <a class="nl" href="#replies" data-v="replies"><span class="n">7</span>Auto-reply<span class="bdg" id="bdg"></span></a>
   <div class="sfoot">Prototype v0.1 · BrandPulse, Pune</div>
 </nav>
 <div>
@@ -250,7 +248,7 @@ function spamCheck(sub,body){
 
 /* ---------- views ---------- */
 const V={};
-const CHK=[['sender','senders','Connect a sender inbox'],['import','contacts','Import a contact file (try a sample PDF)'],['write','new-campaign','Let AI write an email in a tone you pick'],['launch','new-campaign','Launch a campaign and watch the send queue'],['reply','replies','Answer a reply with a template']];
+const CHK=[['sender','senders','Connect a sender inbox'],['import','contacts','Import a contact file (try a sample PDF)'],['write','new-campaign','Let AI write an email in a tone you pick'],['launch','new-campaign','Launch a campaign and watch the send queue'],['reply','replies','Auto-reply to an incoming email']];
 function checklist(){const n=CHK.filter(c=>S.done[c[0]]).length;if(n===CHK.length&&S.ckHide)return'';
   return `<div class="card mt" style="border-color:var(--g)"><div class="row"><div><h3>Try the whole flow in two minutes</h3><p class="mut" style="margin:2px 0 0">${n===CHK.length?'All done: that is SalesPilotAI end to end.':n+' of '+CHK.length+' done. Each step opens the right screen.'}</p></div><span style="flex:1"></span><div style="width:180px"><div class="meter"><i style="width:${n/CHK.length*100}%"></i></div></div></div>
   <div class="grid g2" style="gap:0 24px;margin-top:8px">${CHK.map(([k,h,l],i)=>`<a class="chk ${S.done[k]?'ok':''}" href="#${h}"><span class="bx">${S.done[k]?'✓':i+1}</span><span>${l}</span></a>`).join('')}</div></div>`}
@@ -463,7 +461,7 @@ V['follow-ups'].after=()=>view.querySelectorAll('[data-ff]').forEach(b=>b.onclic
 const catChip=c=>`<span class="chip ${c==='Interested'||c==='Question'?'':c==='Later'||c==='Out of office'?'a':'r'}">${esc(c)}</span>`;
 const stTxt=m=>m.status==='Auto-sending'?'<span class="chip a">Auto-sending…</span>':`<span class="chip n">${esc(m.status)}</span>`;
 V.replies=()=>{const I=S.inbox,cnt=k=>I.filter(m=>m.status===k).length;
- return `<div class="ph"><div><div class="ey">Step 7 · Smart replies</div><h1>Every reply read, sorted and answered</h1><p class="sub">When someone writes back, AI works out what they want, answers their questions from your facts and drafts a reply from your templates. You choose which kinds go out automatically.</p></div><span class="sp"></span><button class="btn p" id="simr">Simulate an incoming reply</button></div>
+ return `<div class="ph"><div><div class="ey">Step 7 · Auto-reply</div><h1>Every reply read, sorted and answered automatically</h1><p class="sub">When someone writes back, AI works out what they want, answers their questions from your facts and drafts a reply from your templates. You choose which kinds go out automatically.</p></div><span class="sp"></span><button class="btn p" id="simr">Simulate an incoming reply</button></div>
  <div class="grid g4">${kpi('Waiting for you',`<span data-n="${cnt('Needs review')}">${cnt('Needs review')}</span>`,'Drafts ready to check and send')}${kpi('Answered automatically',`<span data-n="${cnt('Auto-replied')}">${cnt('Auto-replied')}</span>`,'Using your templates and facts')}${kpi('Interested leads',`<span data-n="${I.filter(m=>m.a.cat==='Interested').length}">${I.filter(m=>m.a.cat==='Interested').length}</span>`,'Follow-ups stopped for them')}${kpi('Time to first reply','&lt;1 min','For automatic replies (simulated)')}</div>
  <div class="tabs mt2" role="tablist">${[['inbox','Inbox'],['tpl','Reply templates'],['rules','Auto-reply rules'],['kb','Facts the AI uses']].map(([k,l])=>`<button role="tab" data-tab="${k}" class="${S.tab===k?'on':''}" aria-selected="${S.tab===k}">${l}</button>`).join('')}</div>
  <div id="rtab">${RT[S.tab]()}</div>`};
@@ -536,10 +534,10 @@ $('#tourBtn').onclick=()=>{tour=(tour+1)%(TOUR.length+1);if(tour===TOUR.length){
   $('#tourTxt').textContent=`Demo ${tour+1}/${TOUR.length}: ${t}`;$('#tourBtn').textContent=tour===TOUR.length-1?'Finish demo':'Next step';};
 $('#resetBtn').onclick=()=>{stop();seed();tour=-1;$('#tourTxt').textContent='';$('#tourBtn').textContent='Start guided demo';location.hash='overview';render();toast('Demo data reset.')};
 
-function theme(t){document.documentElement.dataset.theme=t;document.querySelectorAll('[data-th]').forEach(b=>{b.classList.toggle('on',b.dataset.th===t);b.setAttribute('aria-pressed',b.dataset.th===t)});try{localStorage.setItem('sp-theme',t)}catch(e){}if(location.hash===''||location.hash==='#overview')render()}
-document.querySelectorAll('[data-th]').forEach(b=>b.onclick=()=>theme(b.dataset.th));
+function theme(t,quiet){document.body.classList.toggle('dk',t==='dark');document.body.classList.toggle('lt',t!=='dark');document.querySelectorAll('[data-th]').forEach(b=>{b.classList.toggle('on',b.dataset.th===t);b.setAttribute('aria-pressed',b.dataset.th===t)});try{localStorage.setItem('sp-theme',t)}catch(e){}if(!quiet){toast((t==='dark'?'Dark':'Light')+' mode on.');const v=location.hash.slice(1)||'overview';if(v==='overview')render()}}
+document.querySelectorAll('[data-th]').forEach(b=>b.addEventListener('click',()=>theme(b.dataset.th)));
 let th0='light';try{th0=localStorage.getItem('sp-theme')||'light'}catch(e){}
-document.documentElement.dataset.theme=th0;document.querySelectorAll('[data-th]').forEach(b=>{b.classList.toggle('on',b.dataset.th===th0);b.setAttribute('aria-pressed',b.dataset.th===th0)});
+theme(th0,true);
 function render(){let v=location.hash.slice(1)||'overview';if(!V[v])v='overview';
   document.querySelectorAll('.nl').forEach(a=>a.classList.toggle('on',a.dataset.v===v));
   view.innerHTML=V[v]();V[v].after&&V[v].after();badge();if(Object.values(S.done).every(Boolean)&&!S.ckToast){S.ckToast=true;toast('You have run SalesPilotAI end to end.')}}
