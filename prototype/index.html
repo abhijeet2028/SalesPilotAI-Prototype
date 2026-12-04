@@ -41,7 +41,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 .sfoot{margin-top:auto;font-size:12px;color:#C9DDD4;padding:0 8px}
 .top{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:10px max(3vw,16px);background:var(--amb);color:var(--ambt);font-size:13px}
 .top b{font-weight:600}.top .sp{flex:1}
-.btn{text-decoration:none;display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 16px;border-radius:9px;border:1.5px solid var(--line);background:var(--card);cursor:pointer;font-weight:600;white-space:nowrap}
+.btn{text-decoration:none;color:var(--ink);display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 16px;border-radius:9px;border:1.5px solid var(--line);background:var(--card);cursor:pointer;font-weight:600;white-space:nowrap}
 .btn:hover{border-color:var(--g)}.btn.p{background:var(--g);border-color:var(--g);color:var(--gink)}.btn.p:hover{filter:brightness(1.08)}
 .btn.s{min-height:34px;padding:0 12px;font-size:13px}.btn:disabled{opacity:.45;cursor:not-allowed}
 .main{padding:28px max(3vw,16px) 60px;max-width:1240px;width:100%}
@@ -73,6 +73,22 @@ textarea{min-height:120px;resize:vertical;line-height:1.5}
 .row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
 .mt{margin-top:16px}.mt2{margin-top:24px}.mut{color:var(--muted);font-size:13px}
 .note{font-size:12.5px;color:var(--muted);margin-top:10px}
+@keyframes up{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.main.anim>*{animation:up .35s ease both}.main.anim>*:nth-child(2){animation-delay:.05s}.main.anim>*:nth-child(3){animation-delay:.1s}.main.anim>*:nth-child(4){animation-delay:.15s}
+.bdg{margin-left:auto;min-width:22px;height:22px;padding:0 6px;border-radius:99px;background:#F4E7D0;color:#73480C;font-size:12px;font-weight:700;display:none;place-items:center}.bdg.on{display:grid;animation:pop .4s}
+@keyframes pop{0%{transform:scale(.4)}70%{transform:scale(1.2)}100%{transform:scale(1)}}
+.tgl{display:inline-flex;border:1.5px solid var(--line);border-radius:99px;background:var(--card);padding:2px}.tgl button{border:0;background:none;min-height:30px;padding:0 10px;border-radius:99px;cursor:pointer;display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;color:var(--body)}.tgl button.on{background:var(--g);color:var(--gink)}
+.tabs{display:flex;gap:4px;border-bottom:1px solid var(--line);margin-bottom:16px;overflow-x:auto}.tabs button{border:0;background:none;padding:10px 14px;font-weight:600;color:var(--muted);cursor:pointer;border-bottom:2.5px solid transparent;white-space:nowrap;min-height:44px}.tabs button.on{color:var(--g);border-color:var(--g)}
+.ibx{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:16px;align-items:start}
+.it{display:block;width:100%;text-align:left;border:0;border-bottom:1px solid var(--line);background:none;padding:12px 14px;cursor:pointer}.it:hover{background:var(--g2)}.it.on{background:var(--g2);box-shadow:inset 3px 0 0 var(--g)}.it.new b::after{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--ambt);margin-left:6px}
+.msg{border:1px solid var(--line);border-radius:12px;padding:14px 16px;background:var(--bg);white-space:pre-wrap;font-size:14.5px}.msg.out{background:var(--g2);border-color:transparent;margin-left:8%}
+.ai{border:1.5px solid var(--g);border-radius:12px;padding:16px;position:relative;overflow:hidden}
+.shim{height:12px;border-radius:6px;margin:10px 0;background:linear-gradient(90deg,var(--g2),var(--line),var(--g2));background-size:200% 100%;animation:sh 1s linear infinite}@keyframes sh{to{background-position:-200% 0}}
+.kv2{display:grid;grid-template-columns:120px minmax(0,1fr);gap:6px 12px;font-size:14px;margin-top:10px}.kv2 dt{color:var(--muted)}.kv2 dd{margin:0}
+.var{border:1px dashed var(--g);background:none;color:var(--g);border-radius:6px;padding:2px 7px;font-size:12.5px;cursor:pointer;font-family:ui-monospace,monospace}
+.chk{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--line);text-decoration:none;color:inherit}.chk:last-child{border:0}.chk .bx{width:26px;height:26px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;flex:none;color:var(--muted);font-size:14px;font-weight:700}.chk.ok .bx{background:var(--g);border-color:var(--g);color:var(--gink);animation:pop .4s}.chk.ok span{color:var(--muted);text-decoration:line-through}
+.cd{height:4px;background:var(--g);position:absolute;left:0;bottom:0;transition:width 1s linear}
+@media(max-width:900px){.ibx{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:1000px){.g4{grid-template-columns:repeat(2,minmax(0,1fr))}.g3{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:820px){.app{grid-template-columns:minmax(0,1fr)}.side{position:static;height:auto;flex-direction:row;overflow-x:auto;padding:10px;gap:4px}.brand{padding:0 6px 0 0;flex:none}.bn,.bs,.sep,.sfoot{display:none}.nl{flex:none}.g2{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:520px){.g4{grid-template-columns:minmax(0,1fr)}}
@@ -90,11 +106,11 @@ textarea{min-height:120px;resize:vertical;line-height:1.5}
   <a class="nl" href="#send-queue" data-v="send-queue"><span class="n">5</span>Send queue</a>
   <a class="nl" href="#follow-ups" data-v="follow-ups"><span class="n">6</span>Follow-ups</a>
   <div class="sep"></div>
-  <a class="nl" href="#replies" data-v="replies"><span class="n o">+</span>AI reply sorting</a>
+  <a class="nl" href="#replies" data-v="replies"><span class="n">7</span>Smart replies<span class="bdg" id="bdg"></span></a>
   <div class="sfoot">Prototype v0.1 · BrandPulse, Pune</div>
 </nav>
 <div>
-<div class="top" role="note"><b>Clickable prototype</b><span>Sample data only. No real emails are sent; sending, sign-in and AI writing are simulated.</span><span class="sp"></span><span id="tourTxt"></span><button class="btn s" id="tourBtn">Start guided demo</button><button class="btn s" id="resetBtn">Reset demo</button></div>
+<div class="top" role="note"><b>Clickable prototype</b><span>Sample data. No real emails are sent.</span><span class="sp"></span><div class="tgl" role="group" aria-label="Colour theme"><button data-th="light"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>Light</button><button data-th="dark"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>Dark</button></div><span id="tourTxt"></span><button class="btn s" id="tourBtn">Start guided demo</button><button class="btn s" id="resetBtn">Reset demo</button></div>
 <main class="main" id="view"></main>
 </div>
 </div>
@@ -140,8 +156,63 @@ function seed(){
     {id:2,name:'Campus Drive 2027: company invite',type:'Placement',tone:'Formal',status:'Completed',n:6200,sent:6200,del:6050,bou:150,op:3330,cl:720,rep:410,fu:[{d:3,sent:5580,stop:410},{d:7,sent:0,stop:0}]},
     {id:3,name:'Alumni mentorship call',type:'Student',tone:'Professional',status:'Scheduled',n:2500,sent:0,del:0,bou:0,op:0,cl:0,rep:0,fu:[{d:4,sent:0,stop:0}]}],
    hist:[2100,2400,2900,3300,3900,4400,5100,5600,6300,6900,7500,8100,8800,9400],
-   draft:null,active:null,log:[]};
+   draft:null,active:null,log:[],
+   done:{sender:false,import:false,write:false,launch:false,reply:false},
+   kb:KB0.map(k=>({...k})),tpl:TPL0.map(t=>({...t})),rules:{...RULES0},inbox:[],sel:null,tab:'inbox',filter:'All'};
+  [[1,'Interested','Bluepeak Fintech: AI & DS profiles',0],[2,'Later','Halden Motors',1],[1,'Question','student',2],[2,'Opt-out','student',3],[1,'Interested','Corvane Cloud',4]].forEach(([cid,cat,_,i])=>{
+    const c=S.campaigns.find(x=>x.id===cid),who=c.type==='Placement'?recruiter(i+2):student(i+6);receive(who,pick(POOL[c.type][cat]||POOL.Student.Interested),c,{quiet:true,ago:(5-i)*17})});
+  S.inbox.forEach((m,i)=>{if(i>1){m.status=m.auto==='Send automatically'?'Auto-replied':'Replied';m.unread=false;m.thread.push({out:true,t:m.draftBody})}});
 }
+/* ---------- smart replies: facts, templates, rules ---------- */
+const CATS=['Interested','Question','Later','Not interested','Opt-out','Out of office'];
+const KB0=[
+ {id:'k1',label:'Registration',keys:'regist, sign up, enrol, separately',ans:'No separate registration is needed: this email reserves your seat. Just carry your college ID.'},
+ {id:'k2',label:'Event time and venue',keys:'what time, start, venue, where, location, timing',ans:'The fair runs from 10:00 to 16:00 in the Main Auditorium, ground floor.'},
+ {id:'k3',label:'What to bring',keys:'cv, resume, bring, carry',ans:'Please bring two printed copies of your CV and your college ID.'},
+ {id:'k4',label:'Campus drive dates',keys:'fix a date, slot, which date, schedule, dates',ans:'We are holding campus-drive slots on 3, 10 and 17 February. Tell us which suits you and we will block it.'},
+ {id:'k5',label:'Student profiles',keys:'profile, database, student list, resumes of, share the',ans:'I will share the student profile booklet and the branch-wise list within two working days.'},
+ {id:'k6',label:'Batch size and eligibility',keys:'batch size, how many students, cgpa, cutoff, eligib',ans:'Our 2027 batch has 540 students across six branches, 90 of them in AI & DS. A branch-wise CGPA sheet comes with the profile booklet.'},
+ {id:'k7',label:'Next event',keys:'another, next fair, next event, march',ans:'Yes, the next fair is planned for March, and we will email you the dates as soon as they are fixed.'}];
+const TPL0=[
+ {id:'t1',cat:'Interested',name:'Interested: confirm and answer',body:'Hi {{first_name}},\n\nThank you for getting back to us, we are glad you are interested!\n\n{{answers}}\n\nIf anything else comes up, just reply to this email.\n\nBest regards,\n{{sender_name}}\n{{org}}'},
+ {id:'t2',cat:'Question',name:'Question: answer from facts',body:'Hi {{first_name}},\n\nThanks for your question.\n\n{{answers}}\n\nHappy to help with anything else.\n\nRegards,\n{{sender_name}}\n{{org}}'},
+ {id:'t3',cat:'Later',name:'Later: acknowledge and remind',body:'Hi {{first_name}},\n\nCompletely understood, and thank you for letting us know. I will get back in touch {{when}}.\n\n{{answers}}\n\nBest wishes,\n{{sender_name}}'},
+ {id:'t4',cat:'Not interested',name:'Not interested: polite close',body:'Hi {{first_name}},\n\nThanks for the quick reply, and no problem at all. We will not follow up on this campaign. If plans change, we would be happy to hear from you.\n\nKind regards,\n{{sender_name}}'},
+ {id:'t5',cat:'Opt-out',name:'Opt-out: confirm unsubscribe',body:'Hi {{first_name}},\n\nDone: you have been unsubscribed and will not get further emails from us. Sorry for the trouble.\n\n{{sender_name}}'},
+ {id:'t6',cat:'Out of office',name:'Out of office: no reply',body:'(No email is sent. The next follow-up moves to {{when}}.)'}];
+const RULES0={'Interested':'Draft for review','Question':'Send automatically','Later':'Send automatically','Not interested':'Send automatically','Opt-out':'Send automatically','Out of office':"Don't reply"};
+const EXTRA={'Interested':'Marked as a lead and follow-ups stop','Question':'Sent only when every question has an answer in your facts; otherwise drafted for review','Later':'Follow-ups pause until the date they gave','Not interested':'Removed from this campaign','Opt-out':'Added to the suppression list for every campaign','Out of office':'Next follow-up moves to after their return date'};
+const POOL={Student:{Interested:["Yes, I'll be there! Do I need to register separately?","Count me in. Should I bring my CV?"],Question:['What time does it start, and where is the venue?','Is this open to second-year students too?'],Later:['I have exams that week. Will there be another fair in March?'],'Not interested':['No thanks, I already have an internship lined up.'],'Opt-out':['Please stop emailing me.'],'Out of office':['Auto-reply: I am away until 20 January with limited access to email.']},
+ Placement:{Interested:['Thanks for reaching out. We plan to hire 6 freshers for data roles. Can we fix a date in February?','Happy to join the drive. Please share the student database and timelines.','Interested. Could you send profiles of the AI & DS batch?'],Question:['What is the batch size for AI & DS, and is there a CGPA cutoff list?'],Later:['Our hiring plan is frozen until April. Please write again after that.'],'Not interested':['We are not hiring freshers this year, thanks.'],'Opt-out':['Please remove me from this list.'],'Out of office':["I'm on leave until Monday, 12 January, with no access to email."]}};
+const SIG={'Opt-out':/unsubscribe|remove me|stop (e-?mailing|sending)|take me off|do not contact|don't contact/,'Out of office':/out of (the )?office|auto-?reply|on leave|away until|annual leave|vacation|no access to email/,
+ 'Not interested':/not interested|no thanks|not hiring|no requirement|not looking|already have|pass on this/,
+ 'Later':/\blater\b|not now|next (month|quarter|year)|after (april|may|june|exams)|frozen|freeze|busy|write again|circle back|exams? that week/,
+ 'Interested':/\byes\b|interested|count me in|i'?ll be there|happy to|will attend|sounds good|let'?s|keen|we plan to hire|fix a date|send (me )?profiles|please share/};
+const MONTHS='january|february|march|april|may|june|july|august|september|october|november|december';
+function analyse(text){const t=text.toLowerCase();let cat=null;for(const c of['Opt-out','Out of office','Not interested','Later','Interested'])if(SIG[c].test(t)){cat=c;break}
+  const q=(text.match(/\?/g)||[]).length;if(!cat)cat=q?'Question':'Interested';
+  const asks=S.kb.filter(k=>k.keys.split(',').map(s=>s.trim().toLowerCase()).filter(Boolean).some(s=>t.includes(s)));
+  const unanswered=q>asks.length&&q>0;
+  const pos=(t.match(/thanks|thank you|glad|great|happy|yes|interested|keen|love/g)||[]).length,neg=(t.match(/\bno\b|not|stop|remove|frozen|unfortunately|sorry/g)||[]).length;
+  const sentiment=pos>neg?'Positive':neg>pos?'Negative':'Neutral';
+  const dm=t.match(new RegExp('(until|after|in|by|on)\\s+((monday|tuesday|wednesday|thursday|friday)?,?\\s*\\d{1,2}\\s+('+MONTHS+')|('+MONTHS+')(\\s+\\d{1,2})?|next (week|month))'));
+  const when=dm?(dm[1]==='until'?'after '+dm[2]:dm[1]+' '+dm[2]).replace(new RegExp(MONTHS+'|monday|tuesday|wednesday|thursday|friday','g'),w=>w[0].toUpperCase()+w.slice(1)):null;
+  const conf=Math.min(98,(SIG[cat]&&SIG[cat].test(t)?88:72)+(asks.length?6:0)-(unanswered?18:0));
+  const sum={'Interested':'Wants to take part'+(asks.length?' and asked about '+asks.map(a=>a.label.toLowerCase()).join(', '):''),'Question':'Asked '+(q>1?q+' questions':'a question')+(asks.length?' about '+asks.map(a=>a.label.toLowerCase()).join(', '):''),'Later':'Not now; open to hearing again '+(when||'later'),'Not interested':'Declined politely','Opt-out':'Asked to stop receiving emails','Out of office':'Automatic away message'+(when?', back '+when:'')}[cat];
+  return{cat,conf,sentiment,asks,unanswered,when,sum}}
+function draftFor(m,tplId){const tp=S.tpl.find(x=>x.id===tplId)||S.tpl.find(x=>x.cat===m.a.cat)||S.tpl[0];
+  const fb={'Interested':'Next step: we will send you a calendar invite with the details shortly.','Question':'Let me check this with the team and get back to you today.'}[m.a.cat]||'';
+  const answers=m.a.asks.length?m.a.asks.map(a=>a.ans).join('\n\n'):fb;
+  return{tpl:tp.id,body:tp.body.replaceAll('{{answers}}',answers).replace(/\n{3,}/g,'\n\n').replaceAll('{{when}}',m.a.when||'in a few weeks').replaceAll('{{first_name}}',m.who.name.split(' ')[0]).replaceAll('{{sender_name}}','Placement Cell').replaceAll('{{org}}',ORG).replaceAll('{{event}}',m.camp)}}
+function receive(who,text,c,o={}){const a=analyse(text),m={id:Date.now()+Math.random(),who,camp:c?c.name:'Summer internship fair',subject:'Re: '+(c?c.name:'Summer internship fair'),text,a,thread:[{out:false,t:text}],status:'Needs review',unread:true,auto:S.rules[a.cat],at:o.ago||0,fresh:!o.quiet};
+  const d=draftFor(m);m.tpl=d.tpl;m.draftBody=d.body;
+  const canAuto=m.auto==='Send automatically'&&!(a.cat==='Question'&&a.unanswered)&&a.conf>=75;
+  if(a.cat==='Opt-out')S.suppressed.add(who.email);
+  if(m.auto==="Don't reply"){m.status='No reply needed';m.unread=false}else if(canAuto)m.status=o.quiet?'Auto-replied':'Auto-sending';
+  S.inbox.unshift(m);badge();if(!o.quiet&&c){toast('New reply from '+who.name+': AI sorted it as '+a.cat+(canAuto?' and is replying.':'.'))}
+  if(m.status==='Auto-sending')setTimeout(()=>{if(m.status==='Auto-sending'){m.status='Auto-replied';m.thread.push({out:true,t:m.draftBody});m.unread=false;if(m.fresh)S.done.reply=true;badge();if(location.hash==='#replies'&&S.tab==='inbox')render()}},o.delay||5000);
+  return m}
+function badge(){const n=S.inbox.filter(m=>m.unread||m.status==='Needs review').length,b=$('#bdg');if(!b)return;b.textContent=n;b.classList.toggle('on',n>0)}
 seed();
 const capacity=()=>S.senders.reduce((a,s)=>a+warm(s),0);
 const fullCap=()=>S.senders.reduce((a,s)=>a+s.max,0);
@@ -179,6 +250,12 @@ function spamCheck(sub,body){
 
 /* ---------- views ---------- */
 const V={};
+const CHK=[['sender','senders','Connect a sender inbox'],['import','contacts','Import a contact file (try a sample PDF)'],['write','new-campaign','Let AI write an email in a tone you pick'],['launch','new-campaign','Launch a campaign and watch the send queue'],['reply','replies','Answer a reply with a template']];
+function checklist(){const n=CHK.filter(c=>S.done[c[0]]).length;if(n===CHK.length&&S.ckHide)return'';
+  return `<div class="card mt" style="border-color:var(--g)"><div class="row"><div><h3>Try the whole flow in two minutes</h3><p class="mut" style="margin:2px 0 0">${n===CHK.length?'All done: that is SalesPilotAI end to end.':n+' of '+CHK.length+' done. Each step opens the right screen.'}</p></div><span style="flex:1"></span><div style="width:180px"><div class="meter"><i style="width:${n/CHK.length*100}%"></i></div></div></div>
+  <div class="grid g2" style="gap:0 24px;margin-top:8px">${CHK.map(([k,h,l],i)=>`<a class="chk ${S.done[k]?'ok':''}" href="#${h}"><span class="bx">${S.done[k]?'✓':i+1}</span><span>${l}</span></a>`).join('')}</div></div>`}
+function countUp(){view.querySelectorAll('.kv').forEach(el=>{const t=el.textContent.trim(),m=t.match(/^([\d,]+)(\.\d+)?(%?)$/);if(!m)return;const dec=m[2]?m[2].length-1:0,to=parseFloat(t.replace(/,/g,'')),t0=performance.now();
+  const f=now=>{const k=Math.min(1,(now-t0)/700),v=to*(1-Math.pow(1-k,3));el.textContent=(dec?v.toFixed(dec):Math.round(v).toLocaleString('en-IN'))+m[3];if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)})}
 const kpi=(l,v,d,m)=>`<div class="card"><div class="kl">${l}</div><div class="kv">${v}</div><div class="kd">${d}</div>${m!=null?`<div class="meter"><i style="width:${Math.min(100,m)}%"></i></div>`:''}</div>`;
 const stChip=s=>`<span class="chip ${s==='Completed'?'n':s==='Sending'||s==='Paused'?'a':''}">${esc(s)}</span>`;
 V.overview=()=>{
@@ -191,6 +268,7 @@ V.overview=()=>{
    ${kpi('Opened',pct(T('op'),T('del')),fmt(T('op'))+' opens · '+pct(T('cl'),T('del'))+' clicked')}
    ${kpi('Replies',fmt(T('rep')),pct(T('rep'),T('del'))+' reply rate · '+fuQ+' follow-up step'+(fuQ===1?'':'s')+' waiting')}
   </div>
+  ${checklist()}
   <div class="grid g2 mt">
    <div class="card"><div class="row"><h3>Emails sent per day</h3><span class="sp" style="flex:1"></span><span class="mut">last 14 days</span></div><p class="mut" style="margin:4px 0 0">Volume climbs as inboxes warm up; today reached ${fmt(today)}.</p><div class="fig" id="fig1"><svg></svg><div class="tip"></div></div></div>
    <div class="card"><h3>Where recipients drop off</h3><p class="mut" style="margin:4px 0 14px">All campaigns, share of emails sent.</p><div id="funnel"></div></div>
@@ -198,7 +276,7 @@ V.overview=()=>{
   <div class="card mt"><div class="row"><h3>Campaigns</h3><span style="flex:1"></span><a class="btn s" href="#campaigns">Manage</a></div>
    <div class="scroll mt">${campTable(C)}</div></div>`;
 };
-V.overview.after=()=>{lineChart($('#fig1'),S.hist);
+V.overview.after=()=>{countUp();lineChart($('#fig1'),S.hist);
   const C=S.campaigns,T=k=>C.reduce((a,c)=>a+c[k],0),sent=T('sent')||1;
   $('#funnel').innerHTML=[['Sent',T('sent')],['Delivered',T('del')],['Opened',T('op')],['Clicked',T('cl')],['Replied',T('rep')]].map(([l,v])=>`<div style="display:grid;grid-template-columns:84px minmax(0,1fr) 112px;gap:10px;align-items:center;margin-bottom:10px"><span class="mut" style="font-weight:600">${l}</span><div class="meter" style="margin:0;height:22px;border-radius:5px" title="${l}: ${fmt(v)}"><i style="width:${v/sent*100}%;border-radius:4px"></i></div><span class="r" style="text-align:right;font-variant-numeric:tabular-nums">${fmt(v)} <span class="mut">${pct(v,sent)}</span></span></div>`).join('');};
 function campTable(C){return `<table class="stack"><thead><tr><th>Campaign</th><th>Type</th><th>Status</th><th class="r">Recipients</th><th class="r">Delivered</th><th class="r">Opened</th><th class="r">Replied</th></tr></thead><tbody>${C.map(c=>`<tr><td><b>${esc(c.name)}</b><div class="mut">${esc(c.tone)} tone · ${c.fu.length}-step follow-up</div></td><td>${esc(c.type)}</td><td>${stChip(c.status)}</td><td class="r">${fmt(c.n)}</td><td class="r">${pct(c.del,c.sent)}</td><td class="r">${pct(c.op,c.del)}</td><td class="r">${fmt(c.rep)}</td></tr>`).join('')}</tbody></table>`}
@@ -226,14 +304,14 @@ V.senders=()=>`<div class="ph"><div><div class="ey">Step 1 · Connect senders</d
   <div class="scroll mt"><table class="stack"><thead><tr><th>Inbox</th><th>Provider</th><th>Warm-up</th><th class="r">Safe limit today</th><th class="r">Sent today</th></tr></thead><tbody>
   ${S.senders.map(s=>{const w=warm(s),d=Math.min(28,s.day);return `<tr><td><b>${esc(s.addr)}</b></td><td>${esc(s.kind)}</td><td style="min-width:160px">${w>=s.max?'<span class="chip">Fully warmed</span>':`<span class="chip a">Day ${d} of 28</span>`}<div class="meter" style="height:6px"><i style="width:${d/28*100}%"></i></div></td><td class="r">${fmt(w)} <span class="mut">/ ${fmt(s.max)}</span></td><td class="r">${fmt(s.used)}</td></tr>`}).join('')}
   </tbody></table></div><p class="note">Limits are kept below each provider's published ceiling (Google Workspace allows up to 2,000 a day per user) to protect sender reputation. Credentials and tokens are stored encrypted.</p></div>`;
-V.senders.after=()=>view.querySelectorAll('[data-con]').forEach(b=>b.onclick=()=>connect(b.dataset.con));
+V.senders.after=()=>{countUp();view.querySelectorAll('[data-con]').forEach(b=>b.onclick=()=>connect(b.dataset.con))};
 function connect(kind){
   const smtp=kind==='SMTP relay';
   modal(`<h2>${smtp?'Add an SMTP server':'Sign in with '+(kind==='Microsoft 365'?'Microsoft':'Google')}</h2><p class="sub">${smtp?'Use your own Postfix or any SMTP relay.':'SalesPilotAI asks only for permission to send email and read replies. Passwords never touch our servers.'}</p>
   <label class="f mt" for="ca">${smtp?'SMTP host':'Account to connect'}</label><input type="text" id="ca" value="${smtp?'smtp.'+DOM:'outreach'+(S.senders.length+1)+'@'+DOM}">
   ${smtp?'<p class="note">Demo: port 587 with STARTTLS is assumed.</p>':'<div class="card mt" style="padding:12px 14px;font-size:13.5px"><b>Permissions requested</b><br>Send email on your behalf · Read replies to campaign threads</div>'}
   <div class="row mt2"><button class="btn p" id="cok">${smtp?'Test and add':'Allow access'}</button><button class="btn" data-close>Cancel</button></div><p class="note">Simulated: no real sign-in happens in this prototype.</p>`);
-  $('#cok').onclick=()=>{const a=$('#ca').value.trim()||'new@'+DOM;S.senders.push({id:Date.now(),kind:smtp?'SMTP relay (Postfix)':kind,addr:a,max:smtp?3000:kind==='Microsoft 365'?1600:1800,day:1,used:0});close();toast(a+' connected. Warm-up starts at '+warm(S.senders.at(-1))+' emails today.');render()};
+  $('#cok').onclick=()=>{const a=$('#ca').value.trim()||'new@'+DOM;S.done.sender=true;S.senders.push({id:Date.now(),kind:smtp?'SMTP relay (Postfix)':kind,addr:a,max:smtp?3000:kind==='Microsoft 365'?1600:1800,day:1,used:0});close();toast(a+' connected. Warm-up starts at '+warm(S.senders.at(-1))+' emails today.');render()};
 }
 
 V.contacts=()=>`<div class="ph"><div><div class="ey">Step 2 · Upload contacts</div><h1>Drop in any file, get one clean contact list</h1><p class="sub">CSV, Excel, PDF and Word files are read by AI and mapped to Name, Email, Role and Team. Duplicates, invalid addresses and unsubscribed people are caught before anything is sent.</p></div></div>
@@ -270,7 +348,7 @@ function showImport(name,ext,res){
    ${out.length?`<div class="scroll mt" style="max-height:340px;overflow:auto"><table class="stack"><thead><tr><th>Name</th><th>Email</th><th>Role</th><th>Team</th><th>Check</th></tr></thead><tbody>${out.map(r=>`<tr><td>${esc(r.name)}</td><td>${esc(r.email)}</td><td>${esc(r.role)}</td><td>${esc(r.team)}</td><td><span class="chip ${r.st==='Ready'?'':r.st==='Duplicate'?'a':'r'}">${esc(r.st)}</span></td></tr>`).join('')}</tbody></table></div>`:'<p class="mt">No rows with an email column were found in this file.</p>'}
    <div class="row mt"><input type="text" id="lname" value="${esc(name.replace(/\.[^.]+$/,'').replace(/_/g,' '))}" style="max-width:320px" aria-label="List name"><select id="ltype" style="max-width:180px" aria-label="Campaign type"><option${type==='Student'?' selected':''}>Student</option><option${type==='Placement'?' selected':''}>Placement</option></select><button class="btn p" id="lsave"${ok.length?'':' disabled'}>Save ${ok.length} contacts</button></div>
    <p class="note">${out.length-ok.length} rows skipped: ${['Duplicate','Invalid email','Unsubscribed'].map(s=>out.filter(r=>r.st===s).length+' '+s.toLowerCase()).join(', ')}.</p></div>`;
-  $('#lsave')&&($('#lsave').onclick=()=>{S.lists.push({id:Date.now(),name:$('#lname').value||name,type:$('#ltype').value,rows:ok});toast('List saved with '+ok.length+' contacts.');render()});
+  $('#lsave')&&($('#lsave').onclick=()=>{S.done.import=true;S.lists.push({id:Date.now(),name:$('#lname').value||name,type:$('#ltype').value,rows:ok});toast('List saved with '+ok.length+' contacts.');render()});
 }
 
 V.campaigns=()=>`<div class="ph"><div><div class="ey">Step 3 · Plan campaigns</div><h1>Run as many campaigns as you need</h1><p class="sub">Separate Student and Placement campaigns, each with its own list, tone and follow-up plan.</p></div><span class="sp"></span><a class="btn p" href="#new-campaign">New campaign</a></div><div class="card"><div class="scroll">${campTable(S.campaigns)}</div></div>`;
@@ -325,7 +403,7 @@ V['new-campaign'].after=()=>{const d=S.draft,re=()=>render();
   $('#scale')&&($('#scale').onchange=e=>{d.scale=e.target.checked;re()});
   $('#dlaunch')&&($('#dlaunch').onclick=launch);};
 function typeOut(d){const m=compose(d),b=$('#dbody'),s=$('#dsub'),btn=$('#regen');btn.disabled=true;btn.textContent='Writing…';s.value=d.subject=m.subject;let i=0;
-  const iv=setInterval(()=>{i+=6;b.value=m.body.slice(0,i);if(i>=m.body.length){clearInterval(iv);d.body=m.body;render()}},16)}
+  S.done.write=true;const iv=setInterval(()=>{i+=6;b.value=m.body.slice(0,i);if(i>=m.body.length){clearInterval(iv);d.body=m.body;render()}},16)}
 
 /* ---------- send simulation ---------- */
 let timer=null;
@@ -333,7 +411,7 @@ function launch(){const d=S.draft;if(!d.senders.length){toast('Pick at least one
   if(S.active&&S.active.status==='Sending'){toast('Another campaign is still sending. Pause it first.');return}
   const L=listOf(d),n=d.scale?10000:L.rows.length;
   const c={id:Date.now(),name:d.name,type:d.type,tone:d.tone,status:d.when==='now'?'Sending':'Scheduled',n,sent:0,del:0,bou:0,op:0,cl:0,rep:0,fu:d.fu.filter(f=>f.on).map(f=>({d:f.d,sent:0,stop:0})),rows:L.rows,scale:d.scale,senders:[...d.senders],rate:d.rate,pend:[],tick:0,by:{}};
-  S.campaigns.unshift(c);S.draft=null;
+  S.campaigns.unshift(c);S.draft=null;S.done.launch=true;S.done.write=true;
   if(c.status==='Scheduled'){toast('Campaign scheduled.');location.hash='campaigns';return}
   S.active=c;S.log=[];location.hash='send-queue';start();}
 function who(c,i){if(!c.scale)return c.rows[i%c.rows.length];return{email:`student${1000+i}@student.${DOM}`,name:'Student '+(1000+i)}}
@@ -348,7 +426,8 @@ function step(){const c=S.active;if(!c||c.status!=='Sending')return;c.tick++;
   const nx=[];c.pend=c.pend.filter(p=>{if(p.at>c.tick)return true;
     if(p.e==='op'){c.op++;if(Math.random()<0.2)nx.push({at:c.tick+rnd(1,8),r:p.r,e:'cl'});if(Math.random()<0.13)nx.push({at:c.tick+rnd(3,25),r:p.r,e:'rep'});if(!c.scale||Math.random()<.03)log(c,`Opened by ${p.r.email}`,'g')}
     else if(p.e==='cl'){c.cl++;if(!c.scale||Math.random()<.1)log(c,`Link clicked by ${p.r.email}`,'g')}
-    else{c.rep++;if(!c.scale||Math.random()<.15)log(c,`Reply from ${p.r.email}: follow-ups stopped for this person`,'g')}return false});c.pend.push(...nx);
+    else{c.rep++;if(!c.scale||Math.random()<.04){const r=Math.random(),cat=r<.45?'Interested':r<.65?'Question':r<.8?'Later':r<.88?'Not interested':r<.93?'Opt-out':'Out of office';
+      const m=receive({name:p.r.name,email:p.r.email,role:p.r.role||'',team:p.r.team||''},pick(POOL[c.type][cat]),c,{});log(c,`Reply from ${p.r.email}: AI sorted it as ${cat}${m.status==='Auto-sending'?', auto-replying':''}`,'g')}}return false});c.pend.push(...nx);
   if(c.sent>=c.n&&!c.pend.length){c.status='Completed';stop();log(c,'All emails sent. Follow-ups are queued for people who have not replied.','g');toast('Campaign finished sending.')}
   else if(c.sent<c.n&&!any){c.status='Paused';stop();log(c,'Daily capacity reached on every selected inbox. Resumes tomorrow at 09:00.','a')}
   if(location.hash==='#send-queue')paintQueue();}
@@ -381,23 +460,90 @@ V['follow-ups']=()=>{const C=S.campaigns.filter(c=>c.status==='Completed'||c.sta
 V['follow-ups'].after=()=>view.querySelectorAll('[data-ff]').forEach(b=>b.onclick=()=>{const c=S.campaigns.find(x=>x.id==b.dataset.ff),i=c.fu.findIndex(f=>!f.sent);let base=i?c.fu[i-1].sent-c.fu[i-1].stop:c.del-c.rep;const stop=Math.round(base*0.06)+(base>0?1:0);
   c.fu[i].stop=i?stop:c.rep;c.fu[i].sent=Math.max(0,base);c.rep+=stop;c.op+=Math.round(base*0.2);toast('Follow-up '+(i+1)+' sent to '+fmt(base)+' people who had not replied.');render()});
 
-const REPLIES=[['Interested','Arvo Analytics','Thanks for reaching out. We are planning to hire 6 freshers for data roles. Can we fix a date in February?'],['Later','Halden Motors','Our hiring plan is frozen until April. Please write again after that.'],['Interested','student','Yes, I will attend the internship fair. Do I need to register separately?'],['Opt-out','Saffron Retail','Please remove me from this list.'],['Interested','Corvane Cloud','Happy to join the drive. Please share the student database and timelines.'],['Later','student','I have exams that week, will the next fair be in March?'],['Interested','Bluepeak Fintech','Can you send profiles of the AI & DS batch?']];
-V.replies=()=>`<div class="ph"><div><div class="ey">Planned upgrade · preview</div><h1>AI sorts replies so your team answers the right ones first</h1><p class="sub">Every reply is read and tagged Interested, Later or Opt-out. Opt-outs join the suppression list automatically.</p></div></div>
- <div class="grid g3">${['Interested','Later','Opt-out'].map(k=>kpi(k,REPLIES.filter(r=>r[0]===k).length,k==='Interested'?'Hand to your team today':k==='Later'?'Auto-reminder set for the date they gave':'Unsubscribed automatically')).join('')}</div>
- <div class="card mt">${REPLIES.map((r,i)=>{const p=r[1]==='student'?student(i+3):recruiter(i);return `<div style="padding:12px 0;border-bottom:1px solid var(--line)"><div class="row"><b>${esc(p.name)}</b><span class="mut">${esc(r[1]==='student'?p.team:r[1])}</span><span style="flex:1"></span><span class="chip ${r[0]==='Interested'?'':r[0]==='Later'?'a':'r'}">${r[0]}</span></div><p style="margin:6px 0 0;color:var(--body)">${esc(r[2])}</p></div>`}).join('')}<p class="note">Sample replies. This screen shows a feature from the deck's "Potential upgrades" list.</p></div>`;
+const catChip=c=>`<span class="chip ${c==='Interested'||c==='Question'?'':c==='Later'||c==='Out of office'?'a':'r'}">${esc(c)}</span>`;
+const stTxt=m=>m.status==='Auto-sending'?'<span class="chip a">Auto-sending…</span>':`<span class="chip n">${esc(m.status)}</span>`;
+V.replies=()=>{const I=S.inbox,cnt=k=>I.filter(m=>m.status===k).length;
+ return `<div class="ph"><div><div class="ey">Step 7 · Smart replies</div><h1>Every reply read, sorted and answered</h1><p class="sub">When someone writes back, AI works out what they want, answers their questions from your facts and drafts a reply from your templates. You choose which kinds go out automatically.</p></div><span class="sp"></span><button class="btn p" id="simr">Simulate an incoming reply</button></div>
+ <div class="grid g4">${kpi('Waiting for you',`<span data-n="${cnt('Needs review')}">${cnt('Needs review')}</span>`,'Drafts ready to check and send')}${kpi('Answered automatically',`<span data-n="${cnt('Auto-replied')}">${cnt('Auto-replied')}</span>`,'Using your templates and facts')}${kpi('Interested leads',`<span data-n="${I.filter(m=>m.a.cat==='Interested').length}">${I.filter(m=>m.a.cat==='Interested').length}</span>`,'Follow-ups stopped for them')}${kpi('Time to first reply','&lt;1 min','For automatic replies (simulated)')}</div>
+ <div class="tabs mt2" role="tablist">${[['inbox','Inbox'],['tpl','Reply templates'],['rules','Auto-reply rules'],['kb','Facts the AI uses']].map(([k,l])=>`<button role="tab" data-tab="${k}" class="${S.tab===k?'on':''}" aria-selected="${S.tab===k}">${l}</button>`).join('')}</div>
+ <div id="rtab">${RT[S.tab]()}</div>`};
+const RT={
+ inbox:()=>{const I=S.inbox.filter(m=>S.filter==='All'||m.a.cat===S.filter);if(!S.sel&&I[0])S.sel=I[0].id;const m=S.inbox.find(x=>x.id===S.sel);
+  return `<div class="seg" style="margin-bottom:14px">${['All',...CATS].map(c=>`<button class="${S.filter===c?'on':''}" data-flt="${c}">${c} <span class="mut" style="color:inherit;opacity:.7">${c==='All'?S.inbox.length:S.inbox.filter(x=>x.a.cat===c).length}</span></button>`).join('')}</div>
+  <div class="ibx"><div class="card" style="padding:0;overflow:hidden;max-height:640px;overflow-y:auto">${I.map(x=>`<button class="it ${x.id===S.sel?'on':''} ${x.unread?'new':''}" data-sel="${x.id}"><div class="row" style="gap:6px"><b>${esc(x.who.name)}</b><span style="flex:1"></span>${catChip(x.a.cat)}</div><div class="mut" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:3px">${esc(x.text)}</div><div class="row mt" style="margin-top:6px;gap:6px">${stTxt(x)}</div></button>`).join('')||'<p style="padding:16px">No replies in this group.</p>'}</div>
+  <div>${m?detail(m):'<div class="card">Pick a reply to see the analysis.</div>'}</div></div>`},
+ tpl:()=>`<p class="sub" style="margin-top:0">Write a template once; AI fills in the person's name, answers to their questions and dates. Click a field to insert it.</p>
+  ${S.tpl.map(t=>`<div class="card mt"><div class="row"><input type="text" value="${esc(t.name)}" data-tn="${t.id}" style="max-width:340px" aria-label="Template name"><select data-tc="${t.id}" style="max-width:190px" aria-label="Reply type">${CATS.map(c=>`<option${c===t.cat?' selected':''}>${c}</option>`).join('')}</select><span style="flex:1"></span><button class="btn s" data-tdel="${t.id}">Delete</button></div>
+   <textarea class="mt" data-tb="${t.id}" style="min-height:170px" aria-label="Template text">${esc(t.body)}</textarea>
+   <div class="row" style="margin-top:8px;gap:6px">${['first_name','answers','when','sender_name','org','event'].map(v=>`<button class="var" data-ins="${t.id}" data-v="{{${v}}}">{{${v}}}</button>`).join('')}</div></div>`).join('')}
+  <div class="row mt"><button class="btn p" id="tadd">Add template</button><button class="btn" id="treset">Restore defaults</button><span class="mut">Changes save as you type.</span></div>`,
+ rules:()=>`<div class="card"><p class="sub" style="margin-top:0">Decide what happens for each kind of reply. Automatic replies wait 5 seconds so you can hold them.</p><div class="scroll"><table class="stack"><thead><tr><th>When AI reads</th><th>Then</th><th>Also</th></tr></thead><tbody>${CATS.map(c=>`<tr><td>${catChip(c)}</td><td style="min-width:200px"><select data-rule="${c}" aria-label="Action for ${c}">${['Send automatically','Draft for review',"Don't reply"].map(o=>`<option${S.rules[c]===o?' selected':''}>${o}</option>`).join('')}</select></td><td class="mut">${EXTRA[c]}</td></tr>`).join('')}</tbody></table></div></div>`,
+ kb:()=>`<p class="sub" style="margin-top:0">Short, true answers the AI may use when someone asks a question. It never invents facts: a question with no matching fact is drafted for your review. <b>These are sample facts; replace them with yours.</b></p>
+  ${S.kb.map(k=>`<div class="card mt"><div class="grid g2"><div><label class="f" for="kl${k.id}">Topic</label><input type="text" id="kl${k.id}" data-kl="${k.id}" value="${esc(k.label)}"></div><div><label class="f" for="kk${k.id}">Words that trigger it</label><input type="text" id="kk${k.id}" data-kk="${k.id}" value="${esc(k.keys)}"></div></div><label class="f mt" for="ka${k.id}">Answer</label><textarea id="ka${k.id}" data-ka="${k.id}" style="min-height:70px">${esc(k.ans)}</textarea><div class="row" style="margin-top:8px"><span style="flex:1"></span><button class="btn s" data-kdel="${k.id}">Remove</button></div></div>`).join('')}
+  <div class="row mt"><button class="btn p" id="kadd">Add a fact</button></div>`};
+function detail(m){const a=m.a,an=m.anim;m.anim=false;m.unread=false;
+ return `<div class="card"><div class="row"><div><b>${esc(m.who.name)}</b> <span class="mut">${esc(m.who.email)}</span><div class="mut">${esc(m.subject)}</div></div><span style="flex:1"></span>${stTxt(m)}</div>
+  <div class="mt" style="display:grid;gap:10px">${m.thread.map(x=>`<div class="msg ${x.out?'out':''}">${x.out?'<div class="mut" style="margin-bottom:6px">You replied</div>':''}${esc(x.t)}</div>`).join('')}</div></div>
+ <div class="card mt ai" id="aibox">${an?'<b>AI is reading the reply…</b><div class="shim" style="width:80%"></div><div class="shim" style="width:60%"></div><div class="shim" style="width:70%"></div>':aiBody(m)}</div>
+ ${m.status==='Needs review'||m.status==='Auto-sending'?`<div class="card mt" style="position:relative;overflow:hidden"><div class="row"><h3>Suggested reply</h3><span style="flex:1"></span><select id="rtpl" style="max-width:280px" aria-label="Template">${S.tpl.map(t=>`<option value="${t.id}"${t.id===m.tpl?' selected':''}>${esc(t.name)}</option>`).join('')}</select></div>
+  <textarea id="rbody" class="mt" style="min-height:220px" aria-label="Reply text">${esc(m.draftBody)}</textarea>
+  <div class="row mt">${m.status==='Auto-sending'?'<button class="btn" id="rhold">Hold for review</button><span class="mut" id="rcd">Sending automatically in 5 s</span>':'<button class="btn p" id="rsend">Send reply</button><button class="btn" id="rsave">Save as new template</button>'}</div>${m.status==='Auto-sending'?'<div class="cd" id="cdbar" style="width:100%"></div>':''}</div>`:''}`}
+function aiBody(m){const a=m.a;return `<div class="row"><b>AI analysis</b><span style="flex:1"></span><span class="mut">${a.conf}% confident</span></div>
+  <dl class="kv2"><dt>Intent</dt><dd>${catChip(a.cat)}</dd><dt>Summary</dt><dd>${esc(a.sum)}</dd><dt>Tone</dt><dd>${a.sentiment}</dd>${a.when?`<dt>Date mentioned</dt><dd>${esc(a.when)}</dd>`:''}
+  <dt>Questions</dt><dd>${a.asks.length?a.asks.map(k=>'Answered from <b>'+esc(k.label)+'</b>').join('<br>'):'None matched'}${a.unanswered?'<br><span style="color:var(--ambt)">One question has no matching fact, so this reply waits for you.</span>':''}</dd>
+  <dt>Action</dt><dd>${a.cat==='Question'&&a.unanswered&&S.rules[a.cat]==='Send automatically'?'Drafted for your review instead of sending, because the AI will not guess an answer':esc(S.rules[a.cat])+' · '+esc(EXTRA[a.cat])}</dd></dl>`}
+V.replies.after=()=>{badge();
+ view.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{S.tab=b.dataset.tab;render()});
+ $('#simr').onclick=simReply;
+ view.querySelectorAll('[data-flt]').forEach(b=>b.onclick=()=>{S.filter=b.dataset.flt;S.sel=null;render()});
+ view.querySelectorAll('[data-sel]').forEach(b=>b.onclick=()=>{S.sel=+b.dataset.sel;render()});
+ const m=S.inbox.find(x=>x.id===S.sel);
+ if(S.tab==='inbox'&&m){if($('#aibox')&&$('#aibox').querySelector('.shim'))setTimeout(()=>{const bx=$('#aibox');if(bx)bx.innerHTML=aiBody(m)},1100);
+  $('#rtpl')&&($('#rtpl').onchange=e=>{const d=draftFor(m,e.target.value);m.tpl=d.tpl;m.draftBody=d.body;$('#rbody').value=d.body});
+  $('#rbody')&&($('#rbody').oninput=e=>{m.draftBody=e.target.value});
+  $('#rsend')&&($('#rsend').onclick=()=>{m.thread.push({out:true,t:m.draftBody});m.status='Replied';S.done.reply=true;badge();toast('Reply sent to '+m.who.name+' (simulated).');render()});
+  $('#rsave')&&($('#rsave').onclick=()=>{const f=m.who.name.split(' ')[0];S.tpl.push({id:'t'+Date.now(),cat:m.a.cat,name:m.a.cat+': saved from '+f,body:m.draftBody.replaceAll(f,'{{first_name}}')});toast('Saved as a new '+m.a.cat+' template.')});
+  if($('#rhold')){let s=5;requestAnimationFrame(()=>{const cb=$('#cdbar');if(cb){cb.style.transitionDuration='5s';cb.style.width='0%'}});const iv=setInterval(()=>{s--;const e=$('#rcd');if(!e||m.status!=='Auto-sending'){clearInterval(iv);if(m.status==='Auto-replied'&&location.hash==='#replies'&&S.sel===m.id){S.done.reply=true;render()}return}e.textContent='Sending automatically in '+s+' s'},1000);
+   $('#rhold').onclick=()=>{m.status='Needs review';clearInterval(iv);badge();toast('Held. Edit the draft and send when ready.');render()}}}
+ view.querySelectorAll('[data-tn]').forEach(e=>e.oninput=()=>{S.tpl.find(t=>t.id===e.dataset.tn).name=e.value});
+ view.querySelectorAll('[data-tc]').forEach(e=>e.onchange=()=>{S.tpl.find(t=>t.id===e.dataset.tc).cat=e.value});
+ view.querySelectorAll('[data-tb]').forEach(e=>e.oninput=()=>{S.tpl.find(t=>t.id===e.dataset.tb).body=e.value});
+ view.querySelectorAll('[data-tdel]').forEach(b=>b.onclick=()=>{if(S.tpl.length<2)return toast('Keep at least one template.');S.tpl=S.tpl.filter(t=>t.id!==b.dataset.tdel);render()});
+ view.querySelectorAll('[data-tb]').forEach(ta=>['keyup','click','select'].forEach(ev=>ta.addEventListener(ev,()=>{ta._c=ta.selectionStart;ta._e=ta.selectionEnd})));
+ view.querySelectorAll('[data-ins]').forEach(b=>b.onclick=()=>{const ta=view.querySelector(`[data-tb="${b.dataset.ins}"]`),p=ta._c??ta.value.length,q=ta._e??p;ta.value=ta.value.slice(0,p)+b.dataset.v+ta.value.slice(q);ta._c=ta._e=p+b.dataset.v.length;ta.focus();ta.selectionStart=ta.selectionEnd=p+b.dataset.v.length;ta.dispatchEvent(new Event('input'))});
+ $('#tadd')&&($('#tadd').onclick=()=>{S.tpl.push({id:'t'+Date.now(),cat:'Interested',name:'New template',body:'Hi {{first_name}},\n\n{{answers}}\n\nRegards,\n{{sender_name}}'});render();window.scrollTo(0,document.body.scrollHeight)});
+ $('#treset')&&($('#treset').onclick=()=>{S.tpl=TPL0.map(t=>({...t}));render();toast('Default templates restored.')});
+ view.querySelectorAll('[data-rule]').forEach(e=>e.onchange=()=>{S.rules[e.dataset.rule]=e.value;toast(e.dataset.rule+' replies: '+e.value.toLowerCase()+'.')});
+ ['kl','kk','ka'].forEach(f=>view.querySelectorAll(`[data-${f}]`).forEach(e=>e.oninput=()=>{const k=S.kb.find(x=>x.id===e.dataset[f]);k[{kl:'label',kk:'keys',ka:'ans'}[f]]=e.value}));
+ view.querySelectorAll('[data-kdel]').forEach(b=>b.onclick=()=>{S.kb=S.kb.filter(k=>k.id!==b.dataset.kdel);render()});
+ $('#kadd')&&($('#kadd').onclick=()=>{S.kb.push({id:'k'+Date.now(),label:'New topic',keys:'',ans:''});render();window.scrollTo(0,document.body.scrollHeight)});};
+function simReply(){const all=S.lists.flatMap(l=>l.rows.map(r=>({...r,type:l.type}))).slice(0,80);
+ const samples=[['Interested',"Yes, I'll be there! Do I need to register separately?"],['Question','What time does it start, and where is the venue?'],['Interested','Happy to join the drive. Can we fix a date in February?'],['Later','Our hiring plan is frozen until April. Please write again after that.'],['Out of office',"I'm on leave until Monday, 12 January."],['Opt-out','Please remove me from this list.'],['Question','Do you offer hostel accommodation for visiting recruiters?']];
+ modal(`<h2>Simulate an incoming reply</h2><p class="sub">Write as if you were the recipient. AI will read it, sort it and draft an answer.</p>
+ <label class="f mt" for="sw">From</label><select id="sw">${all.map((r,i)=>`<option value="${i}">${esc(r.name)} · ${esc(r.team)}</option>`).join('')}</select>
+ <label class="f mt" for="st">Their email</label><textarea id="st" style="min-height:110px">${esc(samples[0][1])}</textarea>
+ <div class="row" style="margin-top:8px;gap:6px">${samples.map((x,i)=>`<button class="var" data-smp="${i}">${esc(x[0])}</button>`).join('')}</div>
+ <div class="row mt2"><button class="btn p" id="sgo">Receive reply</button><button class="btn" data-close>Cancel</button></div>`);
+ $('#mbox').querySelectorAll('[data-smp]').forEach(b=>b.onclick=()=>{$('#st').value=samples[+b.dataset.smp][1]});
+ $('#sgo').onclick=()=>{const w=all[+$('#sw').value],t=$('#st').value.trim();if(!t)return;const c=S.campaigns.find(x=>x.type===w.type&&x.status!=='Scheduled')||S.campaigns[0];
+  close();const m=receive(w,t,c,{});m.anim=true;S.tab='inbox';S.filter='All';S.sel=m.id;if(location.hash!=='#replies')location.hash='replies';else render()}}
 
 /* ---------- guided demo ---------- */
-const TOUR=[['senders','Connect inboxes to reach 10,000 a day'],['contacts','Upload any file: try a sample PDF'],['new-campaign','Pick a tone and let AI write'],['send-queue','Watch the send queue rotate senders'],['follow-ups','Follow-ups stop when people reply'],['overview','See results in one dashboard']];
+const TOUR=[['senders','Connect inboxes to reach 10,000 a day'],['contacts','Upload any file: try a sample PDF'],['new-campaign','Pick a tone and let AI write'],['send-queue','Watch the send queue rotate senders'],['follow-ups','Follow-ups stop when people reply'],['replies','AI reads replies and answers from your templates'],['overview','See results in one dashboard']];
 let tour=-1;
 $('#tourBtn').onclick=()=>{tour=(tour+1)%(TOUR.length+1);if(tour===TOUR.length){tour=-1;$('#tourTxt').textContent='';$('#tourBtn').textContent='Start guided demo';return}
-  const [v,t]=TOUR[tour];if(v==='send-queue'&&!S.active){if(!S.draft)newDraft();S.draft.scale=true;S.draft.step=4;launch()}else location.hash=v;
+  const [v,t]=TOUR[tour];if(v==='replies'){S.tab='inbox'}if(v==='send-queue'&&!S.active){if(!S.draft)newDraft();S.draft.scale=true;S.draft.step=4;launch()}else location.hash=v;
   $('#tourTxt').textContent=`Demo ${tour+1}/${TOUR.length}: ${t}`;$('#tourBtn').textContent=tour===TOUR.length-1?'Finish demo':'Next step';};
 $('#resetBtn').onclick=()=>{stop();seed();tour=-1;$('#tourTxt').textContent='';$('#tourBtn').textContent='Start guided demo';location.hash='overview';render();toast('Demo data reset.')};
 
+function theme(t){document.documentElement.dataset.theme=t;document.querySelectorAll('[data-th]').forEach(b=>{b.classList.toggle('on',b.dataset.th===t);b.setAttribute('aria-pressed',b.dataset.th===t)});try{localStorage.setItem('sp-theme',t)}catch(e){}if(location.hash===''||location.hash==='#overview')render()}
+document.querySelectorAll('[data-th]').forEach(b=>b.onclick=()=>theme(b.dataset.th));
+let th0='light';try{th0=localStorage.getItem('sp-theme')||'light'}catch(e){}
+document.documentElement.dataset.theme=th0;document.querySelectorAll('[data-th]').forEach(b=>{b.classList.toggle('on',b.dataset.th===th0);b.setAttribute('aria-pressed',b.dataset.th===th0)});
 function render(){let v=location.hash.slice(1)||'overview';if(!V[v])v='overview';
   document.querySelectorAll('.nl').forEach(a=>a.classList.toggle('on',a.dataset.v===v));
-  view.innerHTML=V[v]();V[v].after&&V[v].after();}
-window.addEventListener('hashchange',()=>{render();window.scrollTo(0,0)});
+  view.innerHTML=V[v]();V[v].after&&V[v].after();badge();if(Object.values(S.done).every(Boolean)&&!S.ckToast){S.ckToast=true;toast('You have run SalesPilotAI end to end.')}}
+window.addEventListener('hashchange',()=>{view.classList.add('anim');render();window.scrollTo(0,0);clearTimeout(window._an);window._an=setTimeout(()=>view.classList.remove('anim'),700)});
 render();
 }
 </script>

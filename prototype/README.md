@@ -14,4 +14,8 @@ All data is sample data. Sign-in, AI writing, file extraction (except real CSV p
 5. **Send queue** - live simulation with sender rotation, per-minute throttle, daily caps, bounce suppression. Tick "Demo at full scale" for 10,000 recipients.
 6. **Follow-ups** - multi-step, stops automatically when someone replies.
 
-Plus an analytics overview and a preview of AI reply sorting (a planned upgrade). Use **Start guided demo** in the top bar to walk a client through it.
+7. **Smart replies** - when someone writes back, AI reads the email (intent, tone, questions, dates mentioned), answers questions from an editable list of facts and drafts a reply from editable templates. Per reply type (Interested, Question, Later, Not interested, Opt-out, Out of office) you choose: send automatically, draft for review, or don't reply. Automatic replies wait 5 seconds so they can be held. Questions with no matching fact are always held for review. Use **Simulate an incoming reply** to type a reply yourself.
+
+Also: an analytics overview, a "try the whole flow" checklist, a light/dark switch in the top bar, and **Start guided demo** to walk a client through every step.
+
+The reply analysis in this prototype is rule-based (keywords and patterns) to stand in for the production LLM.
